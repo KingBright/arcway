@@ -1,0 +1,7 @@
+This project is provided under GPL-3.0-only AND AGPL-3.0-only.
+
+The complete license texts are included in:
+  crates/ec-compat/LICENSES/GPL-3.0-only.txt
+  crates/ec-compat/LICENSES/AGPL-3.0-only.txt
+
+See THIRD_PARTY_NOTICES.md and crates/ec-compat/LICENSE for provenance.

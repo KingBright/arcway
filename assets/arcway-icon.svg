@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Authentic macOS icon outer shadow -->
+    <filter id="appShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#020617" flood-opacity="0.45"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity="0.25"/>
+    </filter>
+
+    <!-- Full-canvas userSpaceOnUse glow (never clips into square box!) -->
+    <filter id="beamGlow" filterUnits="userSpaceOnUse" x="100" y="100" width="824" height="824">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softNodeGlow" filterUnits="userSpaceOnUse" x="100" y="100" width="824" height="824">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="archShadow" filterUnits="userSpaceOnUse" x="100" y="100" width="824" height="824">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#020617" flood-opacity="0.60"/>
+    </filter>
+
+    <!-- Rich obsidian-navy background -->
+    <linearGradient id="bgGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#192849"/>
+      <stop offset="48%" stop-color="#0D162B"/>
+      <stop offset="100%" stop-color="#070B16"/>
+    </linearGradient>
+
+    <!-- Inner ambient halo behind the portal -->
+    <radialGradient id="ambientGlow" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.24"/>
+      <stop offset="52%" stop-color="#EC6E36" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070B16" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle top glass sheen -->
+    <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Outer squircle rim highlight -->
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Anodized Rust-Copper Archway gradient -->
+    <linearGradient id="rustArchGrad" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#FFB884"/>
+      <stop offset="36%" stop-color="#F0763C"/>
+      <stop offset="76%" stop-color="#C94B20"/>
+      <stop offset="100%" stop-color="#932E11"/>
+    </linearGradient>
+
+    <!-- Arch specular rim -->
+    <linearGradient id="archRimGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE6D1" stop-opacity="0.90"/>
+      <stop offset="48%" stop-color="#FF9B63" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5E1A07" stop-opacity="0.40"/>
+    </linearGradient>
+
+    <!-- Luminous encrypted tunnel gradient -->
+    <linearGradient id="beamGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+
+    <!-- Portal inner cavity -->
+    <linearGradient id="portalInnerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E203F"/>
+      <stop offset="100%" stop-color="#050913"/>
+    </linearGradient>
+
+    <clipPath id="squircleClip">
+      <rect x="100" y="100" width="824" height="824" rx="185" ry="185"/>
+    </clipPath>
+
+    <!-- Clip right half so beam weaves cleanly behind left pillar and in front of right pillar -->
+    <clipPath id="rightHalfClip">
+      <rect x="440" y="100" width="484" height="824"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main macOS Squircle -->
+  <g filter="url(#appShadow)">
+    <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#bgGrad)"/>
+  </g>
+
+  <g clip-path="url(#squircleClip)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#ambientGlow)"/>
+
+    <!-- Subtle orbital rings -->
+    <g stroke="#CBD5E1" stroke-opacity="0.06" stroke-width="2" fill="none">
+      <circle cx="512" cy="524" r="248"/>
+      <circle cx="512" cy="524" r="348"/>
+    </g>
+
+    <!-- Recessed Dark Portal Cavity -->
+    <path d="M 334 716 L 334 488 A 178 178 0 0 1 690 488 L 690 716 Q 690 726 680 726 L 344 726 Q 334 726 334 716 Z"
+          fill="url(#portalInnerGrad)" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="2.5"/>
+
+    <!-- Back segment of the tunnel arc (weaves behind left pillar) -->
+    <g filter="url(#beamGlow)">
+      <path d="M 192 652 C 304 606, 398 474, 512 474 C 626 474, 720 606, 832 652"
+            fill="none" stroke="url(#beamGrad)" stroke-width="32" stroke-linecap="round"/>
+      <path d="M 192 652 C 304 606, 398 474, 512 474 C 626 474, 720 606, 832 652"
+            fill="none" stroke="#E6FFFA" stroke-width="9" stroke-linecap="round" opacity="0.88"/>
+    </g>
+
+    <!-- Sculptural Copper-Rust Archway with smoothly rounded feet -->
+    <g filter="url(#archShadow)">
+      <path d="M 282 706
+               L 282 486
+               A 230 230 0 0 1 742 486
+               L 742 706
+               Q 742 726 722 726
+               L 668 726
+               Q 648 726 648 706
+               L 648 486
+               A 136 136 0 0 0 376 486
+               L 376 706
+               Q 376 726 356 726
+               L 302 726
+               Q 282 726 282 706 Z"
+            fill="url(#rustArchGrad)"/>
+      <path d="M 285 706
+               L 285 486
+               A 227 227 0 0 1 739 486
+               L 739 706
+               Q 739 723 722 723
+               L 668 723
+               Q 651 723 651 706
+               L 651 486
+               A 139 139 0 0 0 373 486
+               L 373 706
+               Q 373 723 356 723
+               L 302 723
+               Q 285 723 285 706 Z"
+            fill="none" stroke="url(#archRimGrad)" stroke-width="4.5"/>
+    </g>
+
+    <!-- Subtle Keystone Crest -->
+    <rect x="496" y="274" width="32" height="54" rx="10" fill="#FFF0E3" fill-opacity="0.30"/>
+
+    <!-- Front segment of the tunnel arc (starts cleanly at center apex and weaves in front of right pillar with zero clip seam!) -->
+    <g filter="url(#beamGlow)">
+      <path d="M 512 474 C 626 474, 720 606, 832 652"
+            fill="none" stroke="url(#beamGrad)" stroke-width="32" stroke-linecap="round"/>
+      <path d="M 512 474 C 626 474, 720 606, 832 652"
+            fill="none" stroke="#E6FFFA" stroke-width="9" stroke-linecap="round" opacity="0.92"/>
+    </g>
+
+    <!-- Endpoint anchor nodes -->
+    <g filter="url(#softNodeGlow)">
+      <circle cx="192" cy="652" r="23" fill="#0A1324" stroke="#38BDF8" stroke-width="9"/>
+      <circle cx="192" cy="652" r="7" fill="#E0F7FF"/>
+      <circle cx="832" cy="652" r="23" fill="#0A1324" stroke="#5EEAD4" stroke-width="9"/>
+      <circle cx="832" cy="652" r="7" fill="#E6FFFA"/>
+      <!-- Center portal beacon -->
+      <circle cx="512" cy="474" r="19" fill="#FFFFFF" opacity="0.96"/>
+      <circle cx="512" cy="474" r="9.5" fill="#0F766E"/>
+    </g>
+
+    <!-- Top glass sheen -->
+    <rect x="100" y="100" width="824" height="412" fill="url(#topSheen)"/>
+  </g>
+
+  <!-- Crisp Squircle Rim -->
+  <rect x="102" y="102" width="820" height="820" rx="183" ry="183"
+        fill="none" stroke="url(#rimGrad)" stroke-width="4"/>
+</svg>
